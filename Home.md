@@ -1,1 +1,1 @@
-Welcome to the speciale wiki!
+Welcome to the wiki of my thesis!
