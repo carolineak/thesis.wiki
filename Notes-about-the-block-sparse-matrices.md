@@ -1,6 +1,6 @@
 ## The structure of the block matrices
 1. The block matrix is square
-3. All blocks in the same block row slice has the same number of local columns and all the blocks in the same block column slice has the same number of local rows. This means that the diagonal blocks will always be square - but the non-diagonal blocks can be rectangular. 
+3. All blocks in the same block row slice has the same number of local rows and all the blocks in the same block column slice has the same number of local columns. This means that the diagonal blocks will always be square - but the non-diagonal blocks can be rectangular. 
 4. The block structure is symmetric
 5. The matrix itself is not symmetric 
 
@@ -14,7 +14,7 @@
 With access, I mean that we must be able to identify the correct block in the block matrix by e.g. a block index, and then find the data of the dense matrix stored in that block. 
 
 If all the data was stored flattened, we would need the size of each block and the block index offset to find the data of the correct matrix.
-Since we know blocks in the same row, will have the same column-wise size and opposite, we don't have to save the size for each block. Instead we could look-up the sizes of a specific block slice.   
+Since we know blocks in the same row, will have the same number of rows and same principle for columns, we don't have to save the size for each block. Instead we could look-up the sizes of a specific block slice.   
 
 A great priority for now is the easy access to the blocks. Because the storage of each block will be the heavy weight, it will be fine to store a couple of extra integers per block. 
  
