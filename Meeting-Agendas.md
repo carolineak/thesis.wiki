@@ -6,5 +6,7 @@
 ***
 ## 2. september (Fælles møde)
 * Status: Jeg har implementeret LU factorisering uden fill-ins (i fortran). Jeg er i gang med at implementere matvec og LU factorisering i C og så fortsætte der - for synes det giver bedre mening ift projektet i fremtiden.
-* Snakke om block sparse formatet igen, men nu med Martin også og jeg er blevet klogere siden sidst
+* Snak om block sparse formatet igen, men nu med Martin også og jeg er blevet klogere siden sidst
 * Hvad for noget data kan jeg køre min kode på? Ticra har nogle block sparse matricer i tankerne. Hvor meget baggrund skal der kobles til denne data?
+* Snak om næste skridt: Low-rank compression fill-ins i LU factoriseringen. 
+* Spørgmål til eksperimenter. Hvornår giver det mening at "stoppe op" i kodningen og udføre nogle eksperimenter? Hvad er det vi er interesserede i her?
