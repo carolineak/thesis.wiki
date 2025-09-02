@@ -9,4 +9,4 @@
 * Snak om block sparse formatet igen, men nu med Martin også og jeg er blevet klogere siden sidst
 * Hvad for noget data kan jeg køre min kode på? Ticra har nogle block sparse matricer i tankerne. Hvor meget baggrund skal der kobles til denne data?
 * Snak om næste skridt: Low-rank compression fill-ins i LU factoriseringen. 
-* Spørgmål til eksperimenter. Hvornår giver det mening at "stoppe op" i kodningen og udføre nogle eksperimenter? Hvad er det vi er interesserede i her? $\int$
+* Spørgmål til eksperimenter. Hvornår giver det mening at "stoppe op" i kodningen og udføre nogle eksperimenter? Hvad er det vi er interesserede i her?
