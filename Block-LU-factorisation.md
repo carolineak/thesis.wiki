@@ -28,4 +28,4 @@ So, to break it down we have to compute these steps
 These steps will be performed $n$ times for a $n \times n$ matrix. The diagonal blocks will be $A_{11}$, $A_{12}$ will be the blocks on the same row as the diagonal block to the left and $A_{21}$ will be the blocks on the same column as the diagonal block downwards. $A_{22}$ will be the rest, where the Schur's complement will be computed. This pattern will move along with the diagonal until we reach the last diagonal block. 
 
 ***
-## LU factorisation with low-rank compression fill-ins
+## And now with low-rank compression fill-ins
