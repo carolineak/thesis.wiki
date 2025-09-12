@@ -34,3 +34,52 @@ However, it would be nice to have easier access to the blocks with a dedicated b
 
 Therefore, we could kind of combine the CSC and CSR format to be able to look-up blocks in both directions. 
 
+***
+## The current implemented block sparse format (12/9)
+This is how the block sparse format looks right now - see code block below. Let me explain my thoughts about some of the features:
+* **The data in the dense matrix block:** Right now it is stored as a pointer. In the future, when doing this on the GPU, we might want to access the data directly via indexing instead. 
+* **The pivot vector:** I chose to save a pivot vector for each of the blocks, so that I could access it when doing trimul. This is only relevant for the diagonal blocks. Again, it is stored as a pointer. 
+* **The slices:** This provides me with easier access to blocks in the same row or column. This is relevant when looking for blocks in i.e. $A_{12}$ that we shall use for the block LU. This way we can just run trough the relevant row slice and find the existing blocks. It also provides easy access, when updating the Schur's complement. Let's say we must update block (2,3). Then we can look trough row_slice(2) and col_slice(3) to find the relevant blocks for the computation. I am not saying that this is the only way of accessing the blocks in the scenarios described, but it is definitely an "easy" way. 
+* **The ranges:** The ranges provide knowledge about the global row/col indices of a block, which is very useful when e.g. multiplying a block sparse matrix with a dense vector. Each slice must contain there own range, since the sizes might differ from row to row and col to col. However, we do not need to store the range for each block, since all rows will have the same height and all columns will have the same width. 
+* **The indices:** Each block will have a personal index to easily access them. 
+
+```
+// Dense matrix block
+typedef struct {
+    size_t rows;    // Number of rows
+    size_t cols;    // Number of cols
+    float complex *data;    // Size = rows*cols, column-major
+    // NOTE: right now the struct itself doesn’t own the storage for the matrix data — it just has a pointer
+    int *pivot;  // Pivot array for LU factorization, NULL if not factorized
+} matrix_block;
+
+// Integer range
+typedef struct {
+    int start;
+    int end;
+} int_range;
+
+// Slice of blocks in a row/col
+typedef struct {
+    int num_blocks;     // Number of blocks in slice
+    int *indices;       // Block indices
+    int_range range;    // Index range on the slice
+} block_slice;
+
+// Block sparse matrix
+typedef struct {
+    int m, n;               // Global size of block matrix
+    matrix_block *blocks;   // All blocks in matrix
+
+    int num_blocks;         // Number of blocks
+
+    int num_rows;           // Number of block-rows
+    int num_cols;           // Number of block-cols
+
+    block_slice *rows;      // Row slices
+    block_slice *cols;      // Col slices
+
+    int *row_indices;       // Row indices of the blocks
+    int *col_indices;       // Column indices of the blocks
+} block_sparse_format;
+```
