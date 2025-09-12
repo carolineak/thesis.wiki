@@ -10,3 +10,8 @@
 * Hvad for noget data kan jeg køre min kode på? Ticra har nogle block sparse matricer i tankerne. Hvor meget baggrund skal der kobles til denne data?
 * Snak om næste skridt: Low-rank compression fill-ins i LU factoriseringen. 
 * Spørgmål til eksperimenter. Hvornår giver det mening at "stoppe op" i kodningen og udføre nogle eksperimenter? Hvad er det vi er interesserede i her?
+
+
+***
+## 16. september
+* Status: Jeg har implementeret LU factorisering med pivotering. Jeg har implementeret sparse_trimul, så jeg kan checke korrektheden af min LU factorisering. Den relative fejl er under $1^{-6}$ for de matricer jeg har testet på (random-genererede dense matricer med m <= 10000 og en fastsat blok strukur). Jeg har skrevet ting ned på wiki'en.
