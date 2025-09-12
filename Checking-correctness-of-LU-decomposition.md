@@ -45,7 +45,7 @@ y_2
 ```
 
 We have implemented a function `sparse_trimul`, that given an upper or lower argument, can apply a triangular block sparse matrix to a dense vector.  
-The diagonal blocks are triangular and can be applied using trimul, while the non-diagonal blocks can be applied using regular matrix-vector multiplication.  
+The diagonal blocks are triangular and can be applied using trimul, while the non-diagonal blocks can be applied using regular matrix-vector multiplication. We must apply the diagonal first because ??. 
 In the lower case, we must apply the inverse pivoting after using trimul on the diagonals. 
 
 ## Comparing the solutions
