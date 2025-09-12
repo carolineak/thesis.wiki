@@ -9,7 +9,40 @@ To compute b, we will have to compute the matrix-vector product of $Ax$. For thi
 
 ## Computing $b = pLUx$ 
 We will first apply $U$ to $x$ and then $L$ to $x$, where the pivot vector is a part of $L$.  
-(Would love to show this as matrix but that does not work here).
+```math
+1)
+\begin{bmatrix}
+U_{11} & U_{12}\\
+ & U_{22}
+\end{bmatrix}
+\begin{bmatrix}
+x_1\\
+x_2
+\end{bmatrix}
+=
+\begin{bmatrix}
+z_1\\
+z_2
+\end{bmatrix}   
+```
+
+```math
+2)
+\begin{bmatrix}
+p_1 L_{11} & \\
+L_{21} & p_2 L_{22}
+\end{bmatrix}
+\begin{bmatrix}
+z_1\\
+z_2
+\end{bmatrix}
+=
+\begin{bmatrix}
+y_1\\
+y_2
+\end{bmatrix}   
+= b
+```
 
 We have implemented a function `sparse_trimul`, that given an upper or lower argument, can apply a triangular block sparse matrix to a dense vector.  
 The diagonal blocks are triangular and can be applied using trimul, while the non-diagonal blocks can be applied using regular matrix-vector multiplication.  
