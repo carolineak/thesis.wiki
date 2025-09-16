@@ -14,4 +14,4 @@
 
 ***
 ## 16. september
-* Status: Jeg har implementeret LU factorisering med pivotering. Jeg har implementeret sparse_trimul, så jeg kan checke korrektheden af min LU factorisering. Den relative fejl er under $1^{-6}$ for de matricer jeg har testet på (random-genererede dense matricer med m <= 10000 og en fastsat blok strukur). Jeg har skrevet ting ned på wiki'en.
+* Status: Jeg har implementeret LU factorisering med pivotering. Jeg har implementeret sparse_trimul, så jeg kan checke korrektheden af min LU factorisering. Den relative fejl er under $1^{-6}$ for de matricer jeg har testet på (random-genererede dense matricer med m <= 10000 og en fastsat blok strukur). Jeg har skrevet ting ned på wiki'en. Jeg er nu i gang med første iteration af LU med fill-ins, hvor fill-ins ikke håndteres men gemmes i en dense matrix, som så ganges på den sparse matrix.
