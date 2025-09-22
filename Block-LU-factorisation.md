@@ -29,3 +29,16 @@ These steps will be performed $n$ times for a $n \times n$ matrix. The diagonal 
 
 ***
 ## And now with low-rank compression fill-ins
+My work has found inspiration in the article ["Compress and eliminate" solver for symmetric positive definite sparse matrices](https://arxiv.org/pdf/1603.09133) by Sushnikova and Oseledets.  
+  
+Pros to "compress and eliminate":  
+* By sacrificing some accuracy by compressing, we instead gain higher speed and lower memory use
+* We preserve the sparsity pattern of the original matrix
+* Fill-ins will not create other fill-ins, since they will be eliminated dynamically
+
+#### First iteration of handling fill-ins
+For the first iteration, we do not either compress or eliminate the fill-ins. Since there is not room for the extra blocks in the data structure, we save them at their correct placement in a dense identity matrix. The blocks, which rely on computations using the fill-in blocks, will also be moved to the fill-in matrix and not processed in the original matrix.  
+When computing $b = Ax$, we will compute $b = L_sL_dU_dU_sx$. 
+
+This way we discover the fill-ins dynamically while simultaneously factorising. Another method, could be to discover the fill-ins statically before computing LU. Then we could allocate the memory for these blocks previously and factorise without thinking of them. However, the "compress and eliminate" algorithm makes it redundant to know the placement of the fill-ins beforehand, since they will never be saved but instead compressed and eliminated. The algorithm saves us the space used for the fill-ins in the naive first iteration. 
+
