@@ -21,3 +21,14 @@
 ## 23. september
 * Status: Jeg er stadig i gang med første iteration af håndtering af fill-ins, hvor vi blot gemmer fill-ins istedet for at håndtere dem. 
 * Ved at i fremtiden at bruge "compress and eliminate" metoden fra artiklen, vil vi ikke skulle gemme disse fill-ins, men eliminere dem dynamisk undervejs. Fill-ins vil derfor heller ikke skabe fill-ins. Derfor er det heller ikke nødvendigvis så relevant at finde fill-ins statisk, som vi snakkede om sidst. 
+
+
+***
+## 1. oktober
+* Status: LU faktorisering med (naiv) håndtering af fill-ins virker endelig! Testet på matricer med en bestemt block struktur og størrelse op til 10.000 x 10.000. 
+* Nu har vi en baseline implementation af LU factorisering på CPU på plads. Det betyder at vi kan gå videre med disse ting:
+    * Udføre eksperimenter på matricer givet af Ticra
+    * Udvikle på algoritmen og implementere "compress and eliminate" metoden
+    * Begynde på GPU implementeringen
+* Jeg tænker at vi skal gå i gang med GPU implementeringen for først at alt, se om vi kan få noget til at virke der. Og så kan vi udvikle algoritmen på CPU og GPU sideløbende og udføre eksperimenter undervejs og sammenligne performancen.
+* Første step er at implementere data strukturen på GPU og så implementere matvec.
