@@ -56,3 +56,7 @@ $(||b_1 - b_2||)/(||b_1||)$
 ***
 ## Identity testing 
 TODO: Write about testing using identity matvecs
+
+***
+## Trisolve 
+TODO: Write about how we can also check correctness using trisolve
