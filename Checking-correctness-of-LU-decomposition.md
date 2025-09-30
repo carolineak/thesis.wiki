@@ -51,3 +51,8 @@ In the lower case, we must apply the inverse pivoting after using trimul on the 
 ## Comparing the solutions
 To compare the two solutions, we find the relative error in the difference between $b_1$ and $b_2$.   
 $(||b_1 - b_2||)/(||b_1||)$
+
+
+***
+## Identity testing 
+TODO: Write about testing using identity matvecs
