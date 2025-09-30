@@ -25,7 +25,7 @@
 
 ***
 ## 1. oktober
-* Status: LU faktorisering med (naiv) håndtering af fill-ins virker endelig! Testet på matricer med en bestemt block struktur og størrelse op til 10.000 x 10.000. 
+* Status: LU faktorisering med (naiv) håndtering af fill-ins virker endelig! Testet på matricer med en bestemt block struktur og størrelse op til 10.000 x 10.000. Jeg har også testet på matricer med forskellige blockstørrelser. 
 * Nu har vi en baseline implementation af LU factorisering på CPU på plads. Det betyder at vi kan gå videre med disse ting:
     * Udføre eksperimenter på matricer givet af Ticra
     * Udvikle på algoritmen og implementere "compress and eliminate" metoden
