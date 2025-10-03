@@ -34,6 +34,9 @@ When factorising $A_{11}$, we will permute the rows and end up with the local fa
 Blocks below the active diagonal block, $A_{21}$ contain rows from other block rows and therefore are the row permutations $p$ not relevant here and $L_{21} = A_{21}U_{11}^{-1}$ needs no permutation.  
 Note: We need only apply $p$ to the active part of the block row to the right, since the block to the left are already factorised and finished. 
 
+_note til pivot: 0 og S_
+_substituer S med LU_
+
 
 ***
 ## Fill-ins
@@ -50,8 +53,18 @@ Pros to "compress and eliminate":
 * We preserve the sparsity pattern of the original matrix
 * Fill-ins will not create other fill-ins, since they will be eliminated dynamically
 
+_Idea of algorithm_
+_- end up with dense -> if sparse, we do it again -> in the end we end up with small dense_
+_- when compressed, we skip less_
+_- the dense matrix in the end, will have constant size_
+
+_- a con of first version is that we end up with large dense matrix _
+
+_- Ticra uses hierarchical matrices_
+_- i artiklen, arbejder vi kun på det røde lag_
+
 #### First version of handling fill-ins
-For the first iteration, we do neither compress nor eliminate (or do we just eliminate?) the fill-ins. Since there is not room for the extra blocks in the data structure, we save them in a dense matrix on the side. The blocks, which rely on computations using the fill-in blocks, will also be moved to the fill-in matrix and not processed in the original matrix.    
+For the first version, we do neither compress nor eliminate (or do we just eliminate?) the fill-ins. Since there is not room for the extra blocks in the data structure, we save them in a dense matrix on the side. The blocks, which rely on computations using the fill-in blocks, will also be moved to the fill-in matrix and not processed in the original matrix.    
 
 Here it is important to note that we do not gain a full correct LU factorisation from this approach. We will need to also LU factorise the dense fill-in matrix and apply both the sparse LU and the dense LU in order to compute $b = Ax$.  
 When computing $b = Ax$, we will compute $b = L_sL_dU_dU_sx$. 
