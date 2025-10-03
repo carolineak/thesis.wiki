@@ -55,7 +55,7 @@ $(||b_1 - b_2||)/(||b_1||)$
 
 ***
 ## Identity testing 
-TODO: Write about testing using identity matvecs
+Another way I tested the correctness of my factorisation, was by applying it to the identity matrix and check that $LUI = A$. This was especially useful for debugging. u
 
 ***
 ## Trisolve 
