@@ -50,7 +50,7 @@ Pros to "compress and eliminate":
 * We preserve the sparsity pattern of the original matrix
 * Fill-ins will not create other fill-ins, since they will be eliminated dynamically
 
-#### First iteration of handling fill-ins
+#### First version of handling fill-ins
 For the first iteration, we do neither compress nor eliminate (or do we just eliminate?) the fill-ins. Since there is not room for the extra blocks in the data structure, we save them in a dense matrix on the side. The blocks, which rely on computations using the fill-in blocks, will also be moved to the fill-in matrix and not processed in the original matrix.    
 
 Here it is important to note that we do not gain a full correct LU factorisation from this approach. We will need to also LU factorise the dense fill-in matrix and apply both the sparse LU and the dense LU in order to compute $b = Ax$.  
@@ -58,6 +58,6 @@ When computing $b = Ax$, we will compute $b = L_sL_dU_dU_sx$.
 
 For the very first iteration of this approach, we saved the fill-in blocks and their relying blocks on their exact block location in a dense identity matrix. However, it is not necessary so store that much. We need only store the dense blocks in a filled-out dense matrix. This means that we must do two iterations of the LU factorisation: One for establishing the size of the dense matrix and a second one for filling it.
 
-Let me emphasize, for this first iteration, the goal is remove the fill-ins from the LU factorisation in order to preserve the sparsity pattern. This will of course lead to a sparse LU decomposition lacking blocks necessary for correctness, but these blocks will be applied as dense factors. The next step will be to not only eliminate these fill-ins, but compress them, so that we by compressing can get an approximation close to the correct LU fatcorisation.  
+Let me emphasize, for this first iteration, the goal is remove the fill-ins from the LU factorisation in order to preserve the sparsity pattern. This will of course lead to a sparse LU decomposition lacking blocks necessary for correctness, but these blocks will be applied as dense factors. The next step will be to not only eliminate these fill-ins, but compress them, so that we by compressing can get an approximation close to the correct LU factorisation.  
 
  
