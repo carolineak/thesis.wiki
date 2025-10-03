@@ -55,8 +55,8 @@ $(||b_1 - b_2||)/(||b_1||)$
 
 ***
 ## Identity testing 
-Another way I tested the correctness of my factorisation, was by applying it to the identity matrix and check that $LUI = A$. This was especially useful for debugging. u
+Another way I tested the correctness of my factorisation, was by applying it to the identity matrix and check that $LUI = A$. This was especially useful for debugging.
 
 ***
-## Trisolve 
-TODO: Write about how we can also check correctness using trisolve
+## Solving $pLUx = b$ and computing $b = Ax$
+I have also implemented sparse trisolve for solving linear systems $Ax = b$, where $A$ is a LU factorised block sparse matrix. We can use the solution $x$ in $Ax = b$, where $A$ is the original unfactorised block sparse matrix, and see if we get the same $b$. 
