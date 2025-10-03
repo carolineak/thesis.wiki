@@ -31,4 +31,3 @@
     * Udvikle på algoritmen og implementere "compress and eliminate" metoden
     * Begynde på GPU implementeringen
 * Jeg tænker at vi skal gå i gang med GPU implementeringen for først at alt, se om vi kan få noget til at virke der. Og så kan vi udvikle algoritmen på CPU og GPU sideløbende og udføre eksperimenter undervejs og sammenligne performancen.
-* Første step er at implementere data strukturen på GPU og så implementere matvec.
