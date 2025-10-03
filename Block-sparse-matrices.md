@@ -35,13 +35,13 @@ However, it would be nice to have easier access to the blocks with a dedicated b
 Therefore, we could kind of combine the CSC and CSR format to be able to look-up blocks in both directions. 
 
 ***
-## The current implemented block sparse format (12/9)
+## The current implemented block sparse format (3/10)
 This is how the block sparse format looks right now - see code block below. Let me explain my thoughts about some of the features:
 * **The data in the dense matrix block:** Right now it is stored as a pointer. In the future, when doing this on the GPU, we might want to access the data directly via indexing instead. 
-* **The pivot vector:** I chose to save a pivot vector for each of the blocks, so that I could access it when doing trimul. This is only relevant for the diagonal blocks. Again, it is stored as a pointer. 
 * **The slices:** This provides me with easier access to blocks in the same row or column. This is relevant when looking for blocks in i.e. $A_{12}$ that we shall use for the block LU. This way we can just run trough the relevant row slice and find the existing blocks. It also provides easy access, when updating the Schur's complement. Let's say we must update block (2,3). Then we can look trough row_slice(2) and col_slice(3) to find the relevant blocks for the computation. I am not saying that this is the only way of accessing the blocks in the scenarios described, but it is definitely an "easy" way. 
 * **The ranges:** The ranges provide knowledge about the global row/col indices of a block, which is very useful when e.g. multiplying a block sparse matrix with a dense vector. Each slice must contain there own range, since the sizes might differ from row to row and col to col. However, we do not need to store the range for each block, since all rows will have the same height and all columns will have the same width. 
 * **The indices:** Each block will have a personal index to easily access them. 
+* **The pivot vector:** When performing the LU factorisation of the diagonal blocks, we need to store a pivot vector. Since, we only need a pivot vector for each diagonal, we can store these in one global pivot vector, that we can then index into when needed. It is important to note that the pivot vector is not pivot vector for the full matrix, but ranges of it will be a pivot vector for that same range of the diagonal of the block matrix. 
 
 ```
 // Dense matrix block
@@ -50,7 +50,6 @@ typedef struct {
     size_t cols;    // Number of cols
     float complex *data;    // Size = rows*cols, column-major
     // NOTE: right now the struct itself doesn’t own the storage for the matrix data — it just has a pointer
-    int *pivot;  // Pivot array for LU factorization, NULL if not factorized
 } matrix_block;
 
 // Integer range
@@ -81,5 +80,7 @@ typedef struct {
 
     int *row_indices;       // Row indices of the blocks
     int *col_indices;       // Column indices of the blocks
+
+    int *global_pivot;      // Global pivot vector for all diagonal blocks
 } block_sparse_format;
 ```
