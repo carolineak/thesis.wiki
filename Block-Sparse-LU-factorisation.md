@@ -65,7 +65,7 @@ Pros to "compress and eliminate":
 * For this project we are taking the hierarchical level out of the equation. For the article, this means that we are only working on the red layer of the matrices
 
 ### First version of handling fill-ins
-For the first version, we do neither compress nor eliminate (or do we just eliminate?) the fill-ins. Since there is not room for the extra blocks in the data structure, we save them in a dense matrix on the side. The blocks, which rely on computations using the fill-in blocks, will also be moved to the fill-in matrix and not processed in the original matrix.    
+For the first version, we do not compress the fill-ins. Since there is not room for the extra blocks in the data structure, we save them in a dense matrix on the side. The blocks, which rely on computations using the fill-in blocks, will also be moved to the fill-in matrix and not processed in the original matrix.    
 
 Here it is important to note that we do not gain a full correct LU factorisation from this approach. We will need to also LU factorise the dense fill-in matrix and apply both the sparse LU and the dense LU in order to compute $b = Ax$.  
 When computing $b = Ax$, we will compute $b = L_sL_dU_dU_sx$. 
