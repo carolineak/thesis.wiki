@@ -31,3 +31,10 @@
     * Udvikle på algoritmen og implementere "compress and eliminate" metoden
     * Begynde på GPU implementeringen
 * Jeg tænker at vi skal gå i gang med GPU implementeringen for først at alt, se om vi kan få noget til at virke der. Og så kan vi udvikle algoritmen på CPU og GPU sideløbende og udføre eksperimenter undervejs og sammenligne performancen.
+
+
+***
+## 7. oktober
+Status: Jeg har kigget på pivotering og håndtering af fill-ins og skrevet forklaringer ned på wiki'en. 
+* Snakke om pivot bevis
+* Snakke om håndtering af fill-ins i artiklen ""Compress and eliminate" solver for symmetric positive definite sparse matrices"
