@@ -32,11 +32,63 @@ These steps will be performed $b$ times for a $b \times b$ block matrix, where $
 
 When factorising $A_{11}$, we will permute the rows and end up with the local factorisation $pA_{11} = L_{11}U_{11}$. The same row swaps must also act on the rest of the active block row, so that $pA_{12} = L_{11}U_{12}$. When solving for $U_{12}$ in this equation, we must apply the inverse of the pivot vector, like this $U_{12} = L_{11}^{-1}p^{T}A_{12}$. This way we propagate the row swaps of the diagonal blocks to the whole block row to the right.  
 Blocks below the active diagonal block, $A_{21}$ contain rows from other block rows and therefore are the row permutations $p$ not relevant here and $L_{21} = A_{21}U_{11}^{-1}$ needs no permutation.  
-Note: We need only apply $p$ to the active part of the block row to the right, since the block to the left are already factorised and finished. 
+Note: We need only apply $p$ to the active part of the block row to the right, since the block to the left are already factorised and finished.  
 
-_note til pivot: 0 og S_
-_substituer S med LU_
 
+***
+## Proof of correctness of LU factorisation with partial pivoting
+### Proof of LU_sparse($A$) = ($A_L, A_U$)  
+By definition we have  
+1. LU_dense($A_{11}$) = ($L_{11}, U_{11}, p$)  
+2. $L_{21} = A_{21}U_{11}^{-1}$
+3. $U_{12} = L_{11}^{-1}p^{T}A_{12}$
+4. $S = A_{22} - L_{21}U_{12}$
+5. LU_sparse($S$) = ($S_L, S_U$)
+
+We need to show
+a. $A_{11} = pL_{11}U_{11}$
+b. $A_{21} = L_{21}U_{11}$
+c. $A_{12} = pL_{11}U_{12}$
+d. $A_{22} = S_LS_U + L_{21}U_{12}$
+
+We have (a) by applying induction to (1).  
+From (2) we have $L_{21}U_{11} = A_{21}U_{11}^{-1}U_{11} = A_{21}$, this (b) holds.   
+From (3) we have $pL_{11}U_{12} = pL_{11}L_{11}^{-1}p^{T}A_{12} = A_{12}$, thus (c) holds.   
+By applying induction to (5) we have $S = S_LS_U$. From (4) we have $S_LS_U + L_{21}U_{12} = S + L_{21}U_{12} = A_{22} - L_{21}U_{12} + L_{21}U_{12} = A_{22}$, thus (d) holds.   
+QED.   
+  
+Note to proof: This is a proof of the block sparse LU factorisation, which returns the triangular matrices $L$ and $U$. Inside the algorithm a dense LU factorisation is applied, which returns the triangular matrices $L$, $U$ and a local pivot vector $p$. This pivot vector stems from the active diagonal block matrix and is only applied to this block and the active blocks in the same block row - not any blocks below this. 
+
+### Reply to Martins proof
+As I see it there are two main differences in our proofs.   
+(1)    
+The first one is the difference in $A_{11} = pL_{11}U_{11}$ vs. $pA_{11} = L_{11}U_{11}$. Choosing the first version will lead to the equation $U_{12} = L_{11}^{-1}p^{T}A_{12}$, while the second will lead to $U_{12} = L_{11}^{-1}pA_{12}$. Both are algebraically correct, but depends on the way we implement it. 
+
+So, we have these two different conventions
+1. Permute the input:  
+   $pA_{11} = L_{11}U_{11}.$  
+   Here the permutation $p$ acts on $A_{11}$ before factorisation.
+
+2. Attach the permutation to the factors:  
+   $A_{11} = pL_{11}U_{11}.$  
+   Here $p$ is written on the right-hand side, meaning the product $L_{11}U_{11}$ is row-permuted by $p$ to match $A_{11}$.
+
+They are algebraically equivalent. They differ only in where the permutation is written. Since $p^{-1}=p^{T}$ for permutation matrices,
+```math
+pA_{11}=L_{11}U_{11}\;\Longleftrightarrow\;A_{11}=p^{T}L_{11}U_{11},\qquad
+A_{11}=pL_{11}U_{11}\;\Longleftrightarrow\;p^{T}A_{11}=L_{11}U_{11}.
+```
+The two conventions will lead to different equations for updating the rest of the blocks on the active block row and computing $U_{12}$.
+```math
+\begin{aligned}
+  &\text{If } p\,A_{11}=L_{11}U_{11}:&& L_{11}U_{12}=p\,A_{12}\;\Rightarrow\;U_{12}=L_{11}^{-1}(p\,A_{12}).\\
+  &\text{If } A_{11}=p\,L_{11}U_{11}:&& L_{11}U_{12}=p^{T}A_{12}\;\Rightarrow\;U_{12}=L_{11}^{-1}(p^{T}A_{12}).
+\end{aligned}
+```
+In conclusion, numerically these are the same computation, but the difference in implementation is using $p$ in the equation versus applying $p^{T}$ to the stored data.    
+  
+(2)   
+As I see it, Martin uses two pivot vectors $p1$ and $p2$, where $p2$ is applied to $A_{21}$ and $A_{22}$. As I understand the algorithm, we only apply pivoting to the blocks in the active block row (row 1), since it stems from having to pivot when performing dense LU factorisation on the active diagonal block matrix ($A_{11}$). Therefore I only have one pivot vector $p$, which is created in LU_dense($A_{11}$) = ($L_{11}, U_{11}, p$).  
 
 ***
 ## Fill-ins
@@ -75,5 +127,3 @@ For the very first iteration of this approach, we saved the fill-in blocks and t
 Let me emphasize, for this first iteration, the goal is remove the fill-ins from the LU factorisation in order to preserve the sparsity pattern. This will of course lead to a sparse LU decomposition lacking blocks necessary for correctness, but these blocks will be applied as dense factors. The next step will be to not only eliminate these fill-ins, but compress them, so that we by compressing can get an approximation close to the correct LU factorisation.  
 
 So a con of this version is, that we end up with a possibly large dense matrix. However, then we can run the algorithm again and finally end up with small enough dense matrix. 
-
- 
