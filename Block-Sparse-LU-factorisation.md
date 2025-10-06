@@ -45,12 +45,12 @@ By definition we have
 4. $S = A_{22} - L_{21}U_{12}$
 5. LU_sparse($S$) = ($S_L, S_U$)
 
-We need to show
-a. $A_{11} = pL_{11}U_{11}$
-b. $A_{21} = L_{21}U_{11}$
-c. $A_{12} = pL_{11}U_{12}$
-d. $A_{22} = S_LS_U + L_{21}U_{12}$
-
+We need to show  
+a. $A_{11} = pL_{11}U_{11}$  
+b. $A_{21} = L_{21}U_{11}$  
+c. $A_{12} = pL_{11}U_{12}$  
+d. $A_{22} = S_LS_U + L_{21}U_{12}$  
+  
 We have (a) by applying induction to (1).  
 From (2) we have $L_{21}U_{11} = A_{21}U_{11}^{-1}U_{11} = A_{21}$, this (b) holds.   
 From (3) we have $pL_{11}U_{12} = pL_{11}L_{11}^{-1}p^{T}A_{12} = A_{12}$, thus (c) holds.   
@@ -109,12 +109,12 @@ So to summarise: run the algorithm -> end up with dense -> if sparse, we do it a
 Pros to "compress and eliminate":  
 * We preserve the sparsity pattern of the original matrix
 * Fill-ins will not create other fill-ins, since they will be eliminated dynamically
-* If compressing we sacrifice accuracy, to instead gain higher speed and lower memory use
+* When compressing, we sacrifice accuracy, to instead gain higher speed and lower memory use
 
 ### Why is Ticra interested in this approach?
 * Ticra uses hierarchical matrices
 * Look at the article: _insert link_
-* For this project we are taking the hierarchical level out of the equation. For the article, this means that we are only working on the red layer of the matrices
+* For this project we are taking the hierarchical level out of the equation. In the article, this means that we are only working on the red layer of the matrices
 
 ### First version of handling fill-ins
 For the first version, we do not compress the fill-ins. Since there is not room for the extra blocks in the data structure, we save them in a dense matrix on the side. The blocks, which rely on computations using the fill-in blocks, will also be moved to the fill-in matrix and not processed in the original matrix.    
