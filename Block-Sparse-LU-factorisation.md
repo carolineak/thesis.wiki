@@ -61,9 +61,9 @@ Note to proof: This is a proof of the block sparse LU factorisation, which retur
 LU_sparse will also return a permutation, but this will be a concatenation of all the local pivot vectors and can not be applied as a full permutation to the full matrix.  
 
 ### Reply to Martins proof
-As I see it there are two main differences in our proofs.   
-(1)    
-The first one is the difference in $A_{11} = pL_{11}U_{11}$ vs. $pA_{11} = L_{11}U_{11}$. Choosing the first version will lead to the equation $U_{12} = L_{11}^{-1}p^{T}A_{12}$, while the second will lead to $U_{12} = L_{11}^{-1}pA_{12}$. Both are algebraically correct, but depends on the way we implement it. 
+As I see it, we just diagree on the property of LU_dense(A).  
+  
+There is a implementation wise difference in $A_{11} = pL_{11}U_{11}$ vs. $pA_{11} = L_{11}U_{11}$. Choosing the first version will lead to the equation $U_{12} = L_{11}^{-1}p^{T}A_{12}$, while the second will lead to $U_{12} = L_{11}^{-1}pA_{12}$. Both are algebraically correct, but depends on the way we implement it. 
 
 So, we have these two different conventions
 1. Permute the input:  
@@ -87,9 +87,6 @@ The two conventions will lead to different equations for updating the rest of th
 \end{aligned}
 ```
 In conclusion, numerically these are the same computation, but the difference in implementation is using $p$ in the equation versus applying $p^{T}$ to the stored data.    
-  
-(2)   
-As I see it, Martin uses two pivot vectors $p1$ and $p2$, where $p2$ is applied to $A_{21}$ and $A_{22}$. As I understand the algorithm, we only apply pivoting to the blocks in the active block row (row 1), since it stems from having to pivot when performing dense LU factorisation on the active diagonal block matrix ($A_{11}$). Therefore I only have one pivot vector $p$, which is created in LU_dense($A_{11}$) = ($L_{11}, U_{11}, p$).  
 
 ***
 ## Fill-ins
