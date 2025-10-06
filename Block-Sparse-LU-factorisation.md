@@ -51,13 +51,14 @@ b. $A_{21} = L_{21}U_{11}$
 c. $A_{12} = pL_{11}U_{12}$  
 d. $A_{22} = S_LS_U + L_{21}U_{12}$  
   
-We have (a) by applying induction to (1).  
+LU_dense($A_{11}$) = ($L_{11}, U_{11}, p$) has the property $A_{11} = pL_{11}U_{11}$. Thus, we have (a) by applying (1).  
 From (2) we have $L_{21}U_{11} = A_{21}U_{11}^{-1}U_{11} = A_{21}$, this (b) holds.   
 From (3) we have $pL_{11}U_{12} = pL_{11}L_{11}^{-1}p^{T}A_{12} = A_{12}$, thus (c) holds.   
 By applying induction to (5) we have $S = S_LS_U$. From (4) we have $S_LS_U + L_{21}U_{12} = S + L_{21}U_{12} = A_{22} - L_{21}U_{12} + L_{21}U_{12} = A_{22}$, thus (d) holds.   
 QED.   
   
-Note to proof: This is a proof of the block sparse LU factorisation, which returns the triangular matrices $L$ and $U$. Inside the algorithm a dense LU factorisation is applied, which returns the triangular matrices $L$, $U$ and a local pivot vector $p$. This pivot vector stems from the active diagonal block matrix and is only applied to this block and the active blocks in the same block row - not any blocks below this. 
+Note to proof: This is a proof of the block sparse LU factorisation, which returns the triangular matrices $L$ and $U$. Inside the algorithm a dense LU factorisation is applied, which returns the triangular matrices $L$, $U$ and a local pivot vector $p$. This pivot vector stems from the active diagonal block matrix and is only applied to this block and the active blocks in the same block row - not any blocks below this.   
+LU_sparse will also return a permutation, but this will be a concatenation of all the local pivot vectors and can not be applied as a full permutation to the full matrix.  
 
 ### Reply to Martins proof
 As I see it there are two main differences in our proofs.   
