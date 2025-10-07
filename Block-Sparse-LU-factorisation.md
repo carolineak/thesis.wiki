@@ -111,7 +111,7 @@ Pros to "compress and eliminate":
 
 ### Why is Ticra interested in this approach?
 * Ticra uses hierarchical matrices
-* Look at the article: _insert link_
+* Look at the article:["Accuracy Directly Controlled Fast Direct Solution of General H2 -Matrices and Its Application to Solving Electrodynamic Volume Integral Equations"](file:///home/carolineak/Downloads/Accuracy_Directly_Controlled_Fast_Direct_Solution_of_General_mathcal_H2_-Matrices_and_Its_Application_to_Solving_Electrodynamic_Volume_Integral_Equations(1).pdf)
 * For this project we are taking the hierarchical level out of the equation. In the article, this means that we are only working on the red layer of the matrices
 
 ### First version of handling fill-ins
