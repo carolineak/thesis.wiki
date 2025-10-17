@@ -37,7 +37,8 @@ Note: We need only apply $p$ to the active part of the block row to the right, s
 
 ***
 ## Proof of correctness of LU factorisation with partial pivoting
-### Proof of LU_sparse($A$) = ($A_L, A_U$)  
+### Proof
+Proposition: LU_sparse($A$) = ($p, L, U$), then A = pLU.. 
 By definition we have  
 1. LU_dense($A_{11}$) = ($L_{11}, U_{11}, p$)  
 2. $L_{21} = A_{21}U_{11}^{-1}$
