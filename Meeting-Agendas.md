@@ -11,7 +11,6 @@
 * Snak om næste skridt: Low-rank compression fill-ins i LU factoriseringen. 
 * Spørgmål til eksperimenter. Hvornår giver det mening at "stoppe op" i kodningen og udføre nogle eksperimenter? Hvad er det vi er interesserede i her?
 
-
 ***
 ## 16. september
 * Status: Jeg har implementeret LU factorisering med pivotering. Jeg har implementeret sparse_trimul, så jeg kan checke korrektheden af min LU factorisering. Den relative fejl er under $1^{-6}$ for de matricer jeg har testet på (random-genererede dense matricer med m <= 10000 og en fastsat blok strukur). Jeg har skrevet ting ned på wiki'en. Jeg er nu i gang med første iteration af LU med fill-ins, hvor fill-ins ikke håndteres men gemmes i en dense matrix, som så ganges på den sparse matrix.
@@ -38,3 +37,9 @@
 Status: Jeg har kigget på pivotering og håndtering af fill-ins og skrevet forklaringer ned på wiki'en. 
 * Snakke om pivot bevis
 * Snakke om håndtering af fill-ins i artiklen ""Compress and eliminate" solver for symmetric positive definite sparse matrices"
+
+
+***
+## 20. oktober
+* Status: Fill-ins bliver nu succesfuldt gemt i en passende størrelse dense matrix, så dette er et godt sted at holde pause med C implementationen for næste skridt ville være at implementere compression (og det er ikke sikkert jeg når det overhovedet). Jeg er gået i gang med at implementere block sparse data strukturen i CUDA. Jeg er også i gang med at skrive den lineær algebra bag block sparse LU faktorisering mere formelt ned. 
+* Snakke om implementeringen af data strukturen i CUDA
