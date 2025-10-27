@@ -49,3 +49,4 @@ Status: Jeg har kigget på pivotering og håndtering af fill-ins og skrevet fork
 ## 28. oktober
 * Status: Jeg har implementeret data strukturen nu med dataen opbevaret fladt. Jeg har beholdt bogholder-delen af data strukturen, da dette gør det en del lettere at lave LU faktoriseringen. 
 * Jeg kan ikke min kode på diku's server, da den ikke har adgang til lapacke.h. Hvordan fikser jeg dette?
+* Jeg kan heller ikke få lov til at compile med nvcc fordi der ikke er installeret c++ (ligner det).
