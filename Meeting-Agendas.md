@@ -43,3 +43,8 @@ Status: Jeg har kigget på pivotering og håndtering af fill-ins og skrevet fork
 ## 20. oktober
 * Status: Fill-ins bliver nu succesfuldt gemt i en passende størrelse dense matrix, så dette er et godt sted at holde pause med C implementationen for næste skridt ville være at implementere compression (og det er ikke sikkert jeg når det overhovedet). Jeg er gået i gang med at implementere block sparse data strukturen i CUDA. Jeg er også i gang med at skrive den lineær algebra bag block sparse LU faktorisering mere formelt ned. 
 * Snakke om implementeringen af data strukturen i CUDA
+
+
+***
+## 28. oktober
+* Jeg har implementeret data strukturen nu med dataen opbevaret fladt. Jeg har beholdt bogholder-delen af data strukturen, da dette gør det en del lettere at lave LU faktoriseringen. 
