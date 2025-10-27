@@ -84,3 +84,43 @@ typedef struct {
     int *global_pivot;      // Global pivot vector for all diagonal blocks
 } block_sparse_format;
 ```
+
+***
+### The data structure on the GPU (27/10)
+From the original data structure we keep the indices book keeping, because this is very useful when identifying the correct blocks in the LU factorisation. This bookkeeping will stay on the CPU. 
+The data that goes on the GPU is the data of the blocks themselves. We want this data to be flattened, so we can index into it (with the threads). Therefore we have gotten rid of the pointer-based structure of the `matrix_block`. Instead lets highlight
+* `flat_data`: Here all the elements of the blocks are stored flattened, column-wise both by block and by element
+* `block_sizes` and `offsets`: These two arrays have length the same as the number of blocks. In `block_sizes`, the size of each block based on the lengths of the ranges of the current column slice and row slice, which that block belongs to, is stored. `offsets` is just an array after a scan is performed of the block size array, accumulating the offsets of each block into the flat data. 
+* `relies_on_fillin` and `global_pivot`: These are only relevant after LU and I would prefer to move them to keep the data structure clean.
+* `rows` and `cols`: Same book keeping as original CPU version. 
+```
+// Slice of blocks in a row/col
+typedef struct {
+    int num_blocks;     // Number of blocks in slice
+    int *indices;       // Block indices
+    int_range range;    // Index range on the slice
+} block_slice;
+
+// Block sparse matrix
+typedef struct {
+    int m, n;                   // Global size of block matrix
+    int num_blocks;             // Number of blocks
+
+    int num_rows;               // Number of block-rows
+    int num_cols;               // Number of block-cols
+
+    block_slice *rows;          // Row slices
+    block_slice *cols;          // Col slices
+
+    int *row_indices;           // Row indices of the blocks, len=num_blocks
+    int *col_indices;           // Column indices of the blocks, len=num_blocks
+
+    float complex *flat_data;   // All matrix blocks flattened, len=sum of all matrix block sizes
+
+    int *block_sizes;           // Size of each block, len=num_blocks
+    int *offsets;               // Offsets into flattened matrix blocks (offsets(block(i)) = acc(block_sizes(i-1))), len=num_blocks
+    
+    int *relies_on_fillin;      // Flag array to check if block relies of fill-in, len=num_blocks
+    int *global_pivot;          // Global pivot vector for all diagonal blocks, len=sum of row range of each block
+} block_sparse_format;  
+```
