@@ -86,7 +86,7 @@ typedef struct {
 ```
 
 ***
-### The data structure on the GPU (27/10)
+## The data structure on the GPU (27/10)
 From the original data structure we keep the indices book keeping, because this is very useful when identifying the correct blocks in the LU factorisation. This bookkeeping will stay on the CPU. 
 The data that goes on the GPU is the data of the blocks themselves. We want this data to be flattened, so we can index into it (with the threads). Therefore we have gotten rid of the pointer-based structure of the `matrix_block`. Instead lets highlight
 * `flat_data`: Here all the elements of the blocks are stored flattened, column-wise both by block and by element
