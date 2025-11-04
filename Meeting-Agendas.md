@@ -50,4 +50,11 @@ Status: Jeg har kigget på pivotering og håndtering af fill-ins og skrevet fork
 * Status: Jeg har implementeret data strukturen nu med dataen opbevaret fladt. Jeg har beholdt bogholder-delen af data strukturen, da dette gør det en del lettere at lave LU faktoriseringen. 
 * Jeg kan ikke compile min kode på diku's server, da den ikke har adgang til lapacke.h. Hvordan fikser jeg dette?
 * Jeg kan heller ikke få lov til at compile med nvcc fordi der ikke er installeret c++ (ligner det).
-* Snakke om kernerne
+
+
+***
+## 4. november
+* Status: Jeg har lavet simple kerner (vectoradd og matvec) for at teste om mit C/CUDA set-up kunne fungere. Jeg har først fået adgang til en GPU hvor jeg kunne teste det i går. Men mit set-up virker og jeg er gået i gang med at implementere trisolve-kernen. 
+* Snakke om de kerner vi gerne vil lave. En ide kunne være at starte block-wise, men jeg tænker at det i enden vil være optimalt at uploade fx hele A_21 til kernen når L_21 skal udregnes.
+* Schur's komplementet skal potentielt deles op i flere kernekald - normal schur's opdatering og håndtering af fill-ins. 
+* Jeg vil rykke på at få dataen fra TICRA, så jeg kan begynde reelt at teste/benchmarke
