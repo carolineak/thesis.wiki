@@ -1,5 +1,5 @@
 # Thoughts on GPU offloading 
-This is my non-organised thoughts
+This is my kinda-organised thoughts
 
 ### Set-up 
 * An important part of this project was also exploring block sparse LU factorisation and implementing a CPU version. The CPU version will be used as a baseline of the CPU offloaded version bit it is also a valuable implementation by itself.
