@@ -62,7 +62,7 @@ Status: Jeg har kigget på pivotering og håndtering af fill-ins og skrevet fork
 
 ***
 ## 11. november
-* Status: Jeg har stadig server-problemer, så jeg har holdt pause med at implementere kernels. Jeg har til gengæld fået data fra TICRA og er i gang med at teste min CPU implementation på det. Jeg har skrevet ting om GPU ned og lineær algebra på wiki'en. 
+* Status: Jeg har stadig server-problemer, så jeg har er ikke nået så langt med at implementere kernels. Jeg har til gengæld fået data fra TICRA og er i gang med at teste min CPU implementation på det. Jeg har skrevet ting om GPU ned og lineær algebra på wiki'en. 
 * Snakke om TICRA's data. Jeg har nogle eksempler med og har også hørt lidt mere om hvordan matricerne bliver genereret
 * Snakke om strukturen for opgaven. Jeg har lavet et udkast
 * Snakke om prioritering, for jeg synes der er mange ting jeg gerne vil nå og ikke så lang tid tilbage
