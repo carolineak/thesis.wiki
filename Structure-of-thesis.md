@@ -1,5 +1,7 @@
 Here is a possible sketch of the structure of my thesis
 ### Introduction
+* Context, gap, innovation
+* Method, prototype
 
 ### Motivation/background
 * Why is TICRA interested in this?  
@@ -19,7 +21,7 @@ Here is a possible sketch of the structure of my thesis
 ### GPU offloading
 * Thoughts and ideas on how to approach this
 
-### Experiments/result
+### Evaluation
 
 ### Conclusion
 
