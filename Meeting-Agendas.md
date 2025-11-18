@@ -66,3 +66,12 @@ Status: Jeg har kigget på pivotering og håndtering af fill-ins og skrevet fork
 * Snakke om TICRA's data. Jeg har nogle eksempler med og har også hørt lidt mere om hvordan matricerne bliver genereret
 * Snakke om strukturen for opgaven. Jeg har lavet et udkast
 * Snakke om prioritering, for jeg synes der er mange ting jeg gerne vil nå og ikke så lang tid tilbage
+
+
+***
+## 18. november
+* Status: Jeg har brugt ugen på at implementere den sidste essentielle del af algoritmen fra artiklen. Det var rimelig udfordrende, men også fedt og nu virker det simpelthen på ægte data:)
+* Jeg har fået en server med GPU til at virke, så jeg kan gå i gang med cuda kernels
+* Siden det virker på den ægte data, kan jeg begynde at måle på hvor hurtigt udregning af de forskellige dele går på CPU
+* Jeg er i gang med at forsøge at formidle den lineær algebra og er også i gang med at lave nogle figurer
+* Agendaen er bare at snakke om de her ting jeg har gang i
