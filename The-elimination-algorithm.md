@@ -22,7 +22,7 @@ Pros to "compress and eliminate":
 * Look at the article: ["Accuracy Directly Controlled Fast Direct Solution of General H2 -Matrices and Its Application to Solving Electrodynamic Volume Integral Equations"](https://arxiv.org/pdf/1703.06155)
 * For this project we are taking the hierarchical level out of the equation. In the article, this means that we are only working on the red layer of the matrices
 
-### Handling fill-ins by elimination
+### Handling fill-ins by elimination (first version)
 Since there is not room for the extra blocks in the data structure, we save them in a dense matrix on the side. The blocks, which rely on computations using the fill-in blocks, will also be moved to the fill-in matrix and not processed in the original matrix.    
 
 Here it is important to note that we do not gain a full correct LU factorisation from this approach. We will need to also LU factorise the dense fill-in matrix and apply both the sparse LU and the dense LU in order to compute $b = Ax$.  
