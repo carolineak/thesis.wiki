@@ -1,13 +1,16 @@
 The backbone of my implementation is the data structure I choose to store my block sparse matrix as. The structure will both define how efficiently I store my data, but also how easy it is for me to navigate this data when performing computations - specifically an LU factorisation, where if I make my structure in a smart way, I can save myself a lot of trouble with complicated bookkeeping. 
 
-## The structure of the block matrices
+Therefore this was the first task of the project and I would like to share some of the thoughts that went into the process of creating the data structure I ended up with. 
+
+This project focuses on a subset of matrices that stem from real-life objects, for which the following properties hold. First, I took this into account and thought about what information I would for factorising.
+
+### The structure of the block matrices
 1. The block matrix is square
 3. All blocks in the same block row slice has the same number of local rows and all the blocks in the same block column slice has the same number of local columns. This means that the diagonal blocks will always be square - but the non-diagonal blocks can be rectangular. 
 4. The block structure is symmetric
 5. The matrix itself is not symmetric 
 
-***
-## What properties does our data structure need in order to perform a block LU factorisation (without fill-ins for now)?
+### What properties does our data structure need in order to perform a block LU factorisation (without fill-ins for now)?
 1. Find and access diagonal blocks (A_11)
 2. Access blocks on the same row/column as the current diagonal block (A_21 and A_12)
 3. Access blocks that intersect the blocks on the same row/column as the current diagonal block (A_22)  
@@ -20,12 +23,10 @@ Since we know blocks in the same row, will have the same number of rows and same
 
 A great priority for now is the easy access to the blocks. Because the storage of each block will be the heavy weight, it will be fine to store a couple of extra integers per block. 
  
-***
-## Column-major vs. row-major
+### Column-major vs. row-major
 In fortran, arrays are stored column-major. BLAS and LAPACK also assumes column-major storage. Also CUBLAS. In C, arrays are stored row-major but I think it will still be nice to force the column-major format on them, because we will be using BLAS routines. 
 
-***
-## Block CSC format
+### Block CSC format
 A idea for how to represent the block sparse matrices, could be the block CSC format.  
 We then store:     
 `block_values`: list of dense blocks, each of size b × b  
