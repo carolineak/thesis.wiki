@@ -118,4 +118,6 @@ When contemplating this, I drew some figures enacting the different scenarios to
 - It is not necessary to permute the full rows/col and move the eliminated blocks all the way to the far corner. My implementation utilises this
 
 ### Solving the equation in my implementation
-In my implementation I do not physically permute the rows/cols. However this results in some U blocks will be placed in L and opposite. Therefore regular library trisolve cannot be used. However, we can (easily) solve this by implementing a check if a block is lower or upper and keep track of this during the factorisation. 
+In my implementation I do not physically permute the rows/cols. However this results in some U blocks will be placed in L and opposite. Therefore regular library trisolve cannot be used. However, we can (easily) solve this by implementing a check if a block is lower or upper and keep track of this during the factorisation.   
+
+I wrote more about my implementation in "Implementing backwards Schur's updating".
