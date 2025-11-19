@@ -1,3 +1,5 @@
+The backbone of my implementation is the data structure I choose to store my block sparse matrix as. The structure will both define how efficiently I store my data, but also how easy it is for me to navigate this data when performing computations - specifically an LU factorisation, where if I make my structure in a smart way, I can save myself a lot of trouble with complicated bookkeeping. 
+
 ## The structure of the block matrices
 1. The block matrix is square
 3. All blocks in the same block row slice has the same number of local rows and all the blocks in the same block column slice has the same number of local columns. This means that the diagonal blocks will always be square - but the non-diagonal blocks can be rectangular. 
