@@ -9,7 +9,7 @@ A_{21} & A_{22}
 \end{bmatrix}
 =
 \begin{bmatrix}
-L_{11} & \\
+pL_{11} & \\
 L_{21} & I
 \end{bmatrix}
 \begin{bmatrix}
