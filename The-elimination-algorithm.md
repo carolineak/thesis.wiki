@@ -6,7 +6,7 @@ My work has found inspiration in the article ["Compress and eliminate" solver fo
 
 This project will center around the algorithm, which I will from now on refer to as the elimination algorithm. Building upon Sushnikova and Oseledets work, this project will expand upon details of the algorithm and examine different choices that could be made - both from a point of just curiosity but also a point of eventually implementing on GPU. 
 
-### Basic idea of the elimination algorithm:
+### Basic idea of the elimination algorithm
 We perform LU factorisation with Schur's complement on a block sparse matrix. Instead of saving fill-ins and handling them throughout the algorithm, we eliminate them and the blocks that rely on them from the computation. When a fill-in appears we save it in an auxiliary dense matrix. The fill-ins and the blocks that rely on the fill-ins will be denoted "eliminated blocks". The eliminated blocks will throughout the algorithm, have been permuted to the bottom-right corner and from there moved to the dense matrix. This means that we end up with a dense matrix on the side, that consists of fill-ins, blocks that rely on fill-ins and possible some zero-blocks depending on the sparsity pattern of A. 
 
 For large, sparse matrices, if might happen that the dense matrix A_d is actually sparse. Then we can perform the LU with elimination algorithm again on A_d. In the end, the dense matrix will be small enough to LU factorise as a standard dense matrix. It is important to note that the matrix in the end, will have constant size.   
