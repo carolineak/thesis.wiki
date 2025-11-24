@@ -1,5 +1,20 @@
+## LU factorisation
+LU factorisation is a classical decomposition technique in numerical linear algebra in which a matrix A is expressed as the product A=LU, where L is lower triangular and U is upper triangular. This transformation mirrors the steps of Gaussian elimination: the multipliers used to eliminate entries below the diagonal form the entries of L while the resulting upper triangular system forms U. With appropriate pivoting, LU factorisation provides a stable and efficient foundation for solving linear systems using forward substitution to apply L-1 and backward substitution by applying U-1.
+
+This project will focus on the blocked variant of the LU factorisation. 
+Blocked algorithms are often used in high-performance computing. This makes us able to use efficient BLAS operations such as matrix-matrix computation. 
+
 ## Block sparse LU factorisation with Schur's complement
 The core of this project is the block LU factorisation using Schur's complement. Here is the the math behind the baseline version with pivoting and without fill-ins. For the baseline implementation of the LU factorisation, we will only expect matrices which have a block pattern where fill-ins are not produced. 
+
+Let A is C^nxn be a non-singular matrix that can be partitioned into a 2x2 grid:
+```math
+A = 
+\begin{bmatrix}
+A_{11} & A_{12}\\
+A_{21} & A_{22}
+\end{bmatrix}
+```
 
 We isolate the active block matrix at each step:
 ```math
@@ -34,6 +49,71 @@ When factorising $A_{11}$, we will permute the rows and end up with the local fa
 Blocks below the active diagonal block, $A_{21}$ contain rows from other block rows and therefore are the row permutations $p$ not relevant here and $L_{21} = A_{21}U_{11}^{-1}$ needs no permutation.  
 Note: We need only apply $p$ to the active part of the block row to the right, since the block to the left are already factorised and finished.  
 
+## Solving linear systems with LU
+Having factorised A we can use the factors to solve linear systems on the form:
+```math
+\begin{bmatrix}
+L_{11} & \\
+L_{21} & L_{22}
+\end{bmatrix}
+\begin{bmatrix}
+U_{11} & U_{12} \\
+& U_{22}
+\end{bmatrix}
+\begin{bmatrix}
+x_1 \\
+x_2
+\end{bmatrix}   
+=
+\begin{bmatrix}
+b_1 \\
+b_2
+\end{bmatrix} 
+```
+where B is Cnxm and X is Cnxm. First we perform forward substitution using the lower triangular factor L by solving the following equations:
+```math
+\begin{bmatrix}
+L_{11} & \\
+L_{21} & L_{22}
+\end{bmatrix}
+\begin{bmatrix}
+y_1 \\
+y_2
+\end{bmatrix}   
+=
+\begin{bmatrix}
+b_1 \\
+b_2
+\end{bmatrix} 
+```
+which has the solution
+```math
+y_1 = L_{11}^{-1} b_1
+y_2 = L_{22}^{-1}(b_2 - L_{21}y_1)
+```
+$y_1$ is computed directly from block 11, while $y_2$ is derived by considering the contribution from the previously computed $y_1$. 
+Now, we backward substitute using the upper triangular factor U to solve the system
+```math
+\begin{bmatrix}
+U_{11} & U_{12} \\
+& U_{22}
+\end{bmatrix}
+\begin{bmatrix}
+x_1 \\
+x_2
+\end{bmatrix}   
+=
+\begin{bmatrix}
+y_1 \\
+y_2
+\end{bmatrix} 
+```
+which has the solution 
+```math
+x_1 = U_{22}^{-1} y_2
+x_2 = U_{11}^{-1}(y_1 - U_{21}x_2)
+```
+$x_2$ is calculated first, so we can compute $x_1$ by updating $y_1$ with $U_{12}x_2$
 
 ***
 ## Proof of correctness of Block sparse LU factorisation with Schur's complement
