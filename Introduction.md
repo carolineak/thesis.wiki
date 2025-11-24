@@ -20,3 +20,13 @@ And remember: Context, gap, innovation, problem statement, method, evaluation
 * Structure
   * Chapter 1 describes... and so on
 
+## Sources for the introduction
+* [3] Method of moments
+* [4] Galerkin discretisation
+* [12-17] MLFMM
+* [18] GMRES
+* [19] Combining higher-order basis functions with MLFMM
+* [25-27] Hierarchical matrices
+
+## First draft of introduction
+hmmmmmmmmmmmmmmmm
