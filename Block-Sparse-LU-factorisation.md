@@ -36,7 +36,7 @@ Note: We need only apply $p$ to the active part of the block row to the right, s
 
 
 ***
-## Proof of correctness o## Block sparse LU factorisation with Schur's complement
+## Proof of correctness of Block sparse LU factorisation with Schur's complement
 The core of this project is the block LU factorisation using Schur's complement. Here is the the math behind the baseline version with pivoting and without fill-ins. For the baseline implementation of the LU factorisation, we will only expect matrices which have a block pattern where fill-ins are not produced. 
 
 We isolate the active block matrix at each step:
