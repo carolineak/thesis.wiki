@@ -3,17 +3,13 @@ Here is a possible sketch of the structure of my thesis
 * Context, gap, innovation
 * Method, prototype
 
-### Motivation/background
-* Why is TICRA interested in this?  
-* Where does the data come from?
-* The theoretical foundation, Method of Moments
-
 ### Theory
+* The theoretical foundation, Method of Moments
 * Block sparse LU factorisation
 * From linear algebra --> algorithm
 * Focus on my contributions
 
-### Implementation on the CPU
+### Design and implementation (on CPU)
 * From algorithm --> implementation
 * Describe process, different iterations of implementations
 * Highlight key implementation choices
