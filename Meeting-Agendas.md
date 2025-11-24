@@ -75,3 +75,8 @@ Status: Jeg har kigget på pivotering og håndtering af fill-ins og skrevet fork
 * Siden det virker på den ægte data, kan jeg begynde at måle på hvor hurtigt udregning af de forskellige dele går på CPU
 * Jeg er i gang med at forsøge at formidle den lineær algebra og er også i gang med at lave nogle figurer
 * Agendaen er bare at snakke om de her ting jeg har gang i
+
+
+***
+### 25. november
+* Status: Jeg har været syg så har ikke nået særlig meget denne uge, men jeg har tænkt videre over muligheder for permuteringerne af de eliminerede række/søjler i Schur's komplementet, som vi snakkede om sidst. Jeg har også skrevet/omskrevet ting på wiki'en og jeg har fået mere data fra TICRA som jeg har testet og målt tid og antal matmuls på.
