@@ -36,7 +36,43 @@ Note: We need only apply $p$ to the active part of the block row to the right, s
 
 
 ***
-## Proof of correctness of LU factorisation with partial pivoting
+## Proof of correctness o## Block sparse LU factorisation with Schur's complement
+The core of this project is the block LU factorisation using Schur's complement. Here is the the math behind the baseline version with pivoting and without fill-ins. For the baseline implementation of the LU factorisation, we will only expect matrices which have a block pattern where fill-ins are not produced. 
+
+We isolate the active block matrix at each step:
+```math
+\begin{bmatrix}
+A_{11} & A_{12}\\
+A_{21} & A_{22}
+\end{bmatrix}
+=
+\begin{bmatrix}
+pL_{11} & \\
+L_{21} & I
+\end{bmatrix}
+\begin{bmatrix}
+I & \\
+ & S
+\end{bmatrix}   
+\begin{bmatrix}
+U_{11} & U_{12}\\
+ & I
+\end{bmatrix} 
+```
+Here, $A_{11}$ is the current diagonal block, $A_{12}$ is the blocks on the same block row to the right, $A_{21}$ is the blocks on the same block column below and $A_{22}$ is the trailing blocks where the new Schur's complement is formed. Under the no-fill assumption, all products $L_{21}U_{12}$ ​will land in am existing block position of $A_{22}$. $p$ is the row permutation of the local pivoting of $A_{11}$. 
+
+For each of these block partitions, we compute these three steps:   
+1) Diagonal block LU: $A_{11} = pL_{11}U_{11}$
+2) Triangular solves: $L_{21} = A_{21}U_{11}^{-1}$ and $U_{12} = L_{11}^{-1}p^{T}A_{12}$
+3) Schur's complement: $S = A_{22} - L_{21}U_{12}$
+
+These steps will be performed $b$ times for a $b \times b$ block matrix, where $b$ is number of diagonal blocks. The partition window will slide along with the diagonal until we reach the last diagonal block, which will be LU factorised as the dense block it is.  
+
+When factorising $A_{11}$, we will permute the rows and end up with the local factorisation $A_{11} = pL_{11}U_{11}$. The same row swaps must also act on the rest of the active block row, so that $A_{12} = pL_{11}U_{12}$. When solving for $U_{12}$ in this equation, we must apply the inverse of the pivot vector, like this $U_{12} = L_{11}^{-1}p^{T}A_{12}$. This way we propagate the row swaps of the diagonal blocks to the whole block row to the right.  
+Blocks below the active diagonal block, $A_{21}$ contain rows from other block rows and therefore are the row permutations $p$ not relevant here and $L_{21} = A_{21}U_{11}^{-1}$ needs no permutation.  
+Note: We need only apply $p$ to the active part of the block row to the right, since the block to the left are already factorised and finished.  
+
+f LU factorisation with partial pivoting
 ### Proof
 Proposition: LU_sparse($A$) = ($p, L, U$), then A = pLU.. 
 By definition we have  
