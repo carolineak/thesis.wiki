@@ -24,7 +24,7 @@ Since we know blocks in the same row, will have the same number of rows and same
 A great priority for now is the easy access to the blocks. Because the storage of each block will be the heavy weight, it will be fine to store a couple of extra integers per block. 
  
 ### Column-major vs. row-major
-In fortran, arrays are stored column-major. BLAS and LAPACK also assumes column-major storage. Also CUBLAS. In C, arrays are stored row-major but I think it will still be nice to force the column-major format on them, because we will be using BLAS routines. 
+BLAS and LAPACKE assumes column-major storage. Also CUBLAS. In C, arrays are stored row-major but I think it will still be nice to force the column-major format on them, because we will be using BLAS routines. 
 
 ### Block CSC format
 A idea for how to represent the block sparse matrices, could be the block CSC format.  
