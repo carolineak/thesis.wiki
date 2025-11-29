@@ -1,5 +1,5 @@
 1) Purpose (what did you use the tool for?)
-I used GAI to generate repetitive code in the implementation and clean writing the report.
+- I used GAI to generate repetitive code in the implementation and clean writing the report.
 
 2) Work phase (when in the process did you use GAI?)
 For my implementation:
