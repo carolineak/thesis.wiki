@@ -10,6 +10,7 @@ For my implementation:
 - I also asked chatgpt for high-level advice, and I would say that some of it sparked some good ideas while others did not make that much sense.    
 For my report:
 - For the more descriptive parts, I usually wrote a draft with all my thoughts and points without having to explicitly having to make it "sound good". A prompt the chatgpt could then sound like: "I have written a draft to a section about my first version of implementing sparse LU. I would like you to help clean write the wording and flow, but do not change the points and arguments of the text or the overall structure. Here is the draft: ..."
+- I found the output less good when trying to write the theoretical, more math-loaded sections.
 
 3) What did you do with the output? (including any editing of or continued work on the
 output)
