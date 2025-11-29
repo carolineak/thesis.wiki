@@ -7,7 +7,7 @@ For my implementation:
 - When calling BLAS functions, you have to set a lot of arguments and copilot was sometimes also helpful filling these out. However, sometimes they were filled out wrong. 
 - When generating the synthetic test matrices, there was also some repetitive code that I used copilot to generate. I came up with the limited amount of synthetic test matrices i used myself, but had I been in need of more test cases, it could have been smart to make GAI generate these as well. 
 - I also tried to see if copilot was able to generate code with the correct logic for the LU factorisation, but the generated code was not ideal and discarded.  
-- I also asked chatgpt for high-level advice, but the answers were to be considered thoroughly.    
+- I also asked chatgpt for high-level advice, and I would say that some of it sparked some good ideas while others did not make that much sense.    
 For my report:
 - For the more descriptive parts, I usually wrote a draft with all my thoughts and points without having to explicitly having to make it "sound good". A prompt the chatgpt could then sound like: "I have written a draft to a section about my first version of implementing sparse LU. I would like you to help clean write the wording and flow, but do not change the points and arguments of the text or the overall structure. Here is the draft: ..."
 
