@@ -83,7 +83,9 @@ Status: Jeg har kigget på pivotering og håndtering af fill-ins og skrevet fork
 
 
 ***
-## 2. december
-* Status: Jeg skriver løs på rapporten.
-* Skal jeg lave en henvisning the BLAS/LAPACKE dokumentationen?
-* Spiller Martin fra ticra nogen officiel rolle til forsvaret?
+## 9. december
+* Status: Jeg skriver løs på rapporten. Jeg har også implementeret CUDA kernels for de triangular solves og Schur opdateringen. 
+* For GPU implementeringen stiger den relative fejl når størrelsen af blokkene stiger. 
+* Andre spørgsmål
+   * Skal jeg lave en henvisning the BLAS/LAPACKE dokumentationen?
+   * Spiller Martin fra ticra nogen officiel rolle til forsvaret?
