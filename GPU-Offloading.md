@@ -55,5 +55,6 @@ This is my kinda-organised thoughts
 * The structure does not change. 
 * This means we don't have to allocate anything during the computation. Which is very good. 
 
+### Big blocks and small blocks batched
 
 
