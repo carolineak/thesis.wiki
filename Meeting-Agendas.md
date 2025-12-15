@@ -89,3 +89,27 @@ Status: Jeg har kigget på pivotering og håndtering af fill-ins og skrevet fork
 * Andre spørgsmål
    * Skal jeg lave en henvisning the BLAS/LAPACKE dokumentationen?
    * Spiller Martin fra ticra nogen officiel rolle til forsvaret?
+
+
+***
+## 16. december
+* Status: Jeg har skrevet og skrevet. MEN jeg har også fået min GPU implementation til at regne rigtigt! Og den kører meget hurtigere end CPU implementationen:)
+* Snakke om introduktion og teori-afsnit som jeg har sendt
+   * Er det til at forstå
+   * Er du enig i mine contributions?
+* Snakke om eksperimenter
+   * De eksperimenter jeg har lavet er
+      * CPU: Regner det rigtigt?
+      * CPU: Hvilke kerner skal vi offloade? Måle block matrix operationer og tid
+      * Data: Hvad er blok størrelserne? Histogram. Og forbliver de samme størrelse når matrix størrelsen vokser?
+      * GPU: Regner det rigtigt?
+      * CPU vs GPU: Hvor lang tid tager det? Hver kernel og udregningsmæssigt total
+   * Skal jeg ikke også lave det her eksperimenter
+      * CPU vs GPU: Hvor lang tid tager det rent faktisk totalt? Inkl. bogholderi og up/downloading
+      * GPU: Hvor meget af GPU'en udnytter jeg?
+   * Generelle spørgsmål om eksperimenter?
+      * Skal jeg lave hypoteser?
+      * Skal jeg køre det flere gange og finde gennemsnit? For tidsmålinger
+* Jeg har skrevet et afnsit om GPU arkitektur (1 side) i starten af kapitlet GPU Offloading for ligesom at kridte banen op. Er det fint?
+* Skal jeg bare aflevere på Digital Eksamen?
+* Skal vi aftale en vejledning i januar, hvor vi lige snakker om forsvaret?
